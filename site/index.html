@@ -59,13 +59,19 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 .km-staze{gap:24px !important}
 .km-staze-body{padding:24px 20px 26px !important}
 .km-staze-body h3{font-size:24px !important}
-.km-route{flex-wrap:wrap;padding:12px 14px !important}
+.km-route{flex-wrap:nowrap;padding:12px 14px !important;gap:8px !important;font-size:15px;white-space:nowrap}
 .km-news{padding:28px 18px 30px !important;border-radius:24px !important;gap:24px !important}
 .km-news h2.km-news-title{font-size:44px !important}
 .km-news-grid{grid-template-columns:1fr !important;gap:16px !important}
 .km-cta>div{flex-basis:100% !important;padding:30px 22px !important}
 .km-cta h2{font-size:34px !important}
 .km-cta p{font-size:17px !important}
+}
+@media (max-width: 380px){
+.km-route{font-size:13.5px;padding:12px 12px !important}
+}
+@media (max-width: 340px){
+.km-route{flex-wrap:wrap;white-space:normal}
 }
 </style>
 </helmet>
@@ -179,12 +185,11 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 <span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #0A2FE0; color: #ffffff; font-size: 13px; font-weight: 700">Cesta</span>
 <h3 style="margin: 0; font-size: 30px; line-height: 1.1">Ljepote križevačkog i kalničkog kraja</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4A4A">Mirnim asfaltnim cestama obilazimo okolne općine, od blagih brježuljaka Prigorja do uspona na Kalnik.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 6px 12px; border-radius: 999px; background: #FFD500; font-size: 14px; font-weight: 600">Sveti Petar Orehovec</span><span style="padding: 6px 12px; border-radius: 999px; background: #FFD500; font-size: 14px; font-weight: 600">Kalnik</span><span style="padding: 6px 12px; border-radius: 999px; background: #FFD500; font-size: 14px; font-weight: 600">Gornja Rijeka</span><span style="padding: 6px 12px; border-radius: 999px; background: #FFD500; font-size: 14px; font-weight: 600">Sveti Ivan Žabno</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
 <a href="staza-kalnik.html" class="km-route" style="border: 1px solid #0A2FE0; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; color: #141414; text-decoration: none"><strong>Kalnik <span style="color: #0A2FE0">→</span></strong><span style="color: #4A4A4A">33,6 km / 428 m</span></a>
-<a href="staza-orehovec.html" class="km-route" style="border: 1px solid #0A2FE0; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; color: #141414; text-decoration: none"><strong>Sveti Petar Orehovec <span style="color: #0A2FE0">→</span></strong><span style="color: #4A4A4A">34,8 km / 322 m</span></a>
+<a href="staza-orehovec.html" class="km-route" style="border: 1px solid #0A2FE0; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; color: #141414; text-decoration: none"><strong>Sv. Petar Orehovec <span style="color: #0A2FE0">→</span></strong><span style="color: #4A4A4A">34,8 km / 322 m</span></a>
 <a href="staza-gornja-rijeka.html" class="km-route" style="border: 1px solid #0A2FE0; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; color: #141414; text-decoration: none"><strong>Gornja Rijeka <span style="color: #0A2FE0">→</span></strong><span style="color: #4A4A4A">43,6 km / 497 m</span></a>
-<a href="staza-zabno.html" class="km-route" style="border: 1px solid #0A2FE0; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; color: #141414; text-decoration: none"><strong>Sveti Ivan Žabno <span style="color: #0A2FE0">→</span></strong><span style="color: #4A4A4A">31,7 km / 341 m</span></a>
+<a href="staza-zabno.html" class="km-route" style="border: 1px solid #0A2FE0; border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; color: #141414; text-decoration: none"><strong>Sv. Ivan Žabno <span style="color: #0A2FE0">→</span></strong><span style="color: #4A4A4A">31,7 km / 341 m</span></a>
 </div>
 </div>
 </article>
