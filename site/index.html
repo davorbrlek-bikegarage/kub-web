@@ -213,10 +213,14 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 </a>
 <a href="novosti.html" style="padding: 14px 24px; border-radius: 999px; background: #0A2FE0; color: #ffffff; font-weight: 700; text-decoration: none">Sve novosti →</a>
 </div>
-<div class="km-news-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<a href="novost-vukovar.html" style="background: #ffffff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #141414; box-shadow: 0 10px 30px rgba(20,20,20,0.12)"><img src="assets/img/00dce972a5.jpg" alt="KUB-ovac u klupskom dresu kod table Vukovar" style="aspect-ratio: 16 / 10; background: #E3E8FF; width: 100%; object-fit: cover; object-position: 50% 42%; display: block"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><span style="font-size: 13px; font-weight: 700; color: #0A2FE0">Udruga · 15. 11. 2026.</span><h3 style="margin: 0; font-size: 22px; line-height: 1.2">KUB-ovci na pedalama do Vukovara</h3><p style="margin: 0; color: #4A4A4A; line-height: 1.55">Ove jeseni do Vukovara su na biciklu stigli Darko Tresk i Ivan Česi, a nešto kasnije i Igor Kuzmić.</p><span style="margin-top: auto; padding-top: 6px; font-weight: 700; color: #0A2FE0">Pročitaj više →</span></div></a>
-<a href="novost-cro-race.html" style="background: #ffffff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #141414; box-shadow: 0 10px 30px rgba(20,20,20,0.12)"><img src="assets/img/1acad8b127.jpg" alt="Članovi KUB-a s klupskom zastavom i zastavicama CRO Racea" style="aspect-ratio: 16 / 10; background: #E3E8FF; width: 100%; object-fit: cover; object-position: 50% 45%; display: block"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><span style="font-size: 13px; font-weight: 700; color: #0A2FE0">Udruga · 27. 9. 2026.</span><h3 style="margin: 0; font-size: 22px; line-height: 1.2">KUB uz CRO Race 2026: bodrenje u Vrbovcu i Zelini</h3><p style="margin: 0; color: #4A4A4A; line-height: 1.55">KUB-ovci su bodrili profesionalce CRO Racea u Vrbovcu i na brdskom cilju u Zelini.</p><span style="margin-top: auto; padding-top: 6px; font-weight: 700; color: #0A2FE0">Pročitaj više →</span></div></a>
-<a href="novost-uspon-kalnik.html" style="background: #ffffff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #141414; box-shadow: 0 10px 30px rgba(20,20,20,0.12)"><img src="assets/img/a6ee750201.jpg" alt="Natjecatelji Uspona na Kalnik na startu ispred Hotela Kalnik" style="aspect-ratio: 16 / 10; background: #E3E8FF; width: 100%; object-fit: cover; object-position: 50% 55%; display: block"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><span style="font-size: 13px; font-weight: 700; color: #0A2FE0">Utrke · 20. 9. 2026.</span><h3 style="margin: 0; font-size: 22px; line-height: 1.2">Uspješno odrađeno prvo izdanje cestovne utrke „Uspon na Kalnik”</h3><p style="margin: 0; color: #4A4A4A; line-height: 1.55">Tridesetak natjecatelja, 17,9 km i 576 m uspona do Kalnika – a KUB-ovci pet puta na pobjedničkom postolju.</p><span style="margin-top: auto; padding-top: 6px; font-weight: 700; color: #0A2FE0">Pročitaj više →</span></div></a>
+<div class="km-nw-view" onPointerDown="{{nwStart}}" onPointerMove="{{nwMove}}" onPointerUp="{{nwEnd}}" onPointerCancel="{{nwEnd}}" style="overflow: hidden; margin: -14px; padding: 14px; cursor: {{nwKursor}}; touch-action: pan-y; user-select: none; -webkit-user-select: none">
+<div class="km-nw-track" style="display: flex; gap: 24px; transform: translateX(calc({{nwPomak}} * -1 * (100% + 24px) / {{nwVis}} + {{nwDrag}}px)); transition: {{nwTrans}}; will-change: transform">
+<sc-for list="{{clanci}}" as="c" hint-placeholder-count="3">
+<a href="{{c.href}}" onClick="{{c.klik}}" draggable="false" style="flex: 0 0 calc((100% - {{nwGap}}px) / {{nwVis}}); box-sizing: border-box; background: #ffffff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #141414; box-shadow: 0 10px 30px rgba(20,20,20,0.12)"><img src="{{c.img}}" alt="{{c.alt}}" draggable="false" style="aspect-ratio: 16 / 10; background: #E3E8FF; width: 100%; object-fit: cover; object-position: {{c.pos}}; display: block; pointer-events: none"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><span style="font-size: 13px; font-weight: 700; color: #0A2FE0">{{c.meta}}</span><h3 style="margin: 0; font-size: 22px; line-height: 1.2">{{c.title}}</h3><p style="margin: 0; color: #4A4A4A; line-height: 1.55">{{c.text}}</p><span style="margin-top: auto; padding-top: 6px; font-weight: 700; color: #0A2FE0">Pročitaj više →</span></div></a>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: center; align-items: center; gap: 14px"><button type="button" onClick="{{nwNovije}}" aria-label="Novije novosti" aria-disabled="{{nwNemaNovijih}}" class="km-vz-btn" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #0A2FE0; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{nwOpNovije}}; transition: opacity 250ms, transform 200ms; box-shadow: 0 6px 16px rgba(10,47,224,0.25)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span style="font-size: 14px; font-weight: 700; color: #141414; min-width: 64px; text-align: center">{{nwBroj}}</span><button type="button" onClick="{{nwStarije}}" aria-label="Starije novosti" aria-disabled="{{nwNemaStarijih}}" class="km-vz-btn" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #0A2FE0; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{nwOpStarije}}; transition: opacity 250ms, transform 200ms; box-shadow: 0 6px 16px rgba(10,47,224,0.25)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
 </div>
 </div>
 </section>
@@ -247,6 +251,65 @@ class Component extends DCLogic {
       { dan: 'Srijeda', d: [2026, 11, 18], sat: '10:00', tip: 'Cesta', km: '61 km / 630 m', ruta: 'Čabraji – Cepidalak – Poljna', grupe: [P, N] },
       { dan: 'Nedjelja', d: [2026, 11, 29], sat: '14:00', tip: 'Gravel', km: '30 km / 370 m', ruta: 'Martin – Greberanec – Mladine', grupe: [] },
       { dan: 'Nedjelja', d: [2026, 12, 20], sat: '10:00', tip: 'MTB', km: '30 km / 250 m', ruta: 'Cubinec – Brezje – Trema', grupe: [U] }
+    ];
+  }
+  // Novosti na naslovnici: od najnovije prema starijoj (isti popis kao na stranici Novosti).
+  clanci() {
+    return [
+      {
+        "href": "novost-vukovar.html",
+        "img": "assets/img/00dce972a5.jpg",
+        "alt": "KUB-ovac u klupskom dresu kod table Vukovar",
+        "pos": "50% 42%",
+        "meta": "Udruga · 15. 11. 2026.",
+        "title": "KUB-ovci na pedalama do Vukovara",
+        "text": "Ove jeseni do Vukovara su na biciklu stigli Darko Tresk i Ivan Česi, a nešto kasnije i Igor Kuzmić."
+      },
+      {
+        "href": "novost-cro-race.html",
+        "img": "assets/img/1acad8b127.jpg",
+        "alt": "Članovi KUB-a s klupskom zastavom i zastavicama CRO Racea",
+        "pos": "50% 45%",
+        "meta": "Udruga · 27. 9. 2026.",
+        "title": "KUB uz CRO Race 2026: bodrenje u Vrbovcu i Zelini",
+        "text": "KUB-ovci su bodrili profesionalce CRO Racea u Vrbovcu i na brdskom cilju u Zelini."
+      },
+      {
+        "href": "novost-uspon-kalnik.html",
+        "img": "assets/img/a6ee750201.jpg",
+        "alt": "Natjecatelji Uspona na Kalnik na startu ispred Hotela Kalnik",
+        "pos": "50% 55%",
+        "meta": "Utrke · 20. 9. 2026.",
+        "title": "Uspješno odrađeno prvo izdanje cestovne utrke „Uspon na Kalnik”",
+        "text": "Tridesetak natjecatelja, 17,9 km i 576 m uspona do Kalnika – a KUB-ovci pet puta na pobjedničkom postolju."
+      },
+      {
+        "href": "novost-polumaraton.html",
+        "img": "assets/img/c4dca5b902.jpg",
+        "alt": "KUB-ovci na biciklima nakon polumaratona",
+        "pos": "50% 40%",
+        "meta": "Udruga · 12. 9. 2026.",
+        "title": "KUB na 17. Županijskom polumaratonu: osigurali stazu, a petero ju je i istrčalo",
+        "text": "Dio ekipe pratio je trkače na biciklima, a petero KUB-ovaca istrčalo je cijelih 21,1 km."
+      },
+      {
+        "href": "novost-roller-coaster.html",
+        "img": "assets/img/ac479702dd.jpg",
+        "alt": "Tri KUB-ovca s cestovnim biciklima na startu utrke Roller Coaster",
+        "pos": "50% 55%",
+        "meta": "Utrke · 31. 8. 2026.",
+        "title": "Triglav osiguranje Roller Coaster: uspona i spusta kao u lunaparku",
+        "text": "Puno uspona i spustova, sunčano vrijeme, tri KUB-ovca na startu – i guma za bicikl s tombole."
+      },
+      {
+        "href": "novost-trakoscan-granfondo.html",
+        "img": "assets/img/8cd05133af.jpg",
+        "alt": "KUB-ovci u klupskim dresovima za stolom nakon Trakošćan Granfonda",
+        "pos": "50% 50%",
+        "meta": "Utrke · 20. 6. 2026.",
+        "title": "KUB-ovci na 2. Trakošćan Granfondu",
+        "text": "Petero KUB-ovaca na 117 km kroz Zagorje, a ostatak ekipe bodrio je bicikliste u Možđencu."
+      }
     ];
   }
   pecat(g, m, d) {
@@ -281,13 +344,66 @@ class Component extends DCLogic {
         op: unutra ? 1 : 0, sc: unutra ? 1 : 0.94
       });
     });
+    const cl = this.clanci();
+    const cn = cl.length;
+    const nwVis = Math.min(this.vidljivo(), cn);
+    const nwMax = Math.max(0, cn - nwVis);
+    const st = this.state || {};
+    const nwPos = Math.min(nwMax, Math.max(0, st.nwPos || 0));
+    const nwDrag = st.nwDrag || 0;
+    const klik = (e) => { if (this._nwMoved) { e.preventDefault(); e.stopPropagation(); this._nwMoved = false; } };
+    const clanci = cl.map((c) => Object.assign({}, c, { klik: klik }));
+    const nwIdi = (p) => this.setState({ nwPos: Math.min(nwMax, Math.max(0, p)), nwDrag: 0, nwVucem: false });
+    const nwOut = {
+      clanci: clanci, nwVis: nwVis, nwGap: (nwVis - 1) * 24, nwPomak: nwPos,
+      nwDrag: Math.round(nwDrag),
+      nwTrans: st.nwVucem ? 'none' : 'transform 650ms cubic-bezier(0.22, 0.8, 0.2, 1)',
+      nwKursor: st.nwVucem ? 'grabbing' : 'grab',
+      nwBroj: (nwPos + 1) + (nwVis > 1 ? '–' + (nwPos + nwVis) : '') + ' / ' + cn,
+      nwNemaNovijih: nwPos <= 0, nwNemaStarijih: nwPos >= nwMax,
+      nwOpNovije: nwPos <= 0 ? 0.35 : 1, nwOpStarije: nwPos >= nwMax ? 0.35 : 1,
+      nwNovije: () => nwIdi(nwPos - 1),
+      nwStarije: () => nwIdi(nwPos + 1),
+      nwStart: (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        this._nw = { x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), vel: 0, w: e.currentTarget.clientWidth || 900, el: e.currentTarget, id: e.pointerId, cap: false };
+        this._nwMoved = false;
+      },
+      nwMove: (e) => {
+        const d = this._nw;
+        if (!d) return;
+        let dx = e.clientX - d.x;
+        if (!d.cap) {
+          if (Math.abs(dx) < 6) return;
+          if (Math.abs(e.clientY - d.y) > Math.abs(dx)) { this._nw = null; return; }
+          d.cap = true; this._nwMoved = true;
+          try { d.el.setPointerCapture(d.id); } catch (err) {}
+        }
+        const now = performance.now();
+        d.vel = 0.7 * ((e.clientX - d.lx) / Math.max(1, now - d.lt)) + 0.3 * d.vel;
+        d.lx = e.clientX; d.lt = now;
+        if ((nwPos <= 0 && dx > 0) || (nwPos >= nwMax && dx < 0)) dx = dx * 0.3;
+        this.setState({ nwDrag: dx, nwVucem: true });
+      },
+      nwEnd: (e) => {
+        const d = this._nw;
+        this._nw = null;
+        if (!d || !d.cap) return;
+        const dx = e.clientX - d.x;
+        const korak = (d.w + 24) / nwVis;
+        const brzo = performance.now() - d.lt < 90 ? d.vel : 0;
+        let n = Math.round(-dx / korak);
+        if (n === 0 && (Math.abs(dx) > 50 || Math.abs(brzo) > 0.5)) n = dx < 0 || brzo < -0.5 ? 1 : -1;
+        nwIdi(nwPos + n);
+      }
+    };
     return {
       voznje: voznje, pomak: start, vidljivo: vis,
       nemaStarijih: nazad >= maxNazad, nemaNovijih: nazad <= 0,
       opStarije: nazad >= maxNazad ? 0.35 : 1, opNovije: nazad <= 0 ? 0.35 : 1,
       starije: () => { if (nazad < maxNazad) this.setState({ nazad: nazad + 1 }); },
       novije: () => { if (nazad > 0) this.setState({ nazad: nazad - 1 }); }
-    };
+    , ...nwOut };
   }
 }
 </script>
