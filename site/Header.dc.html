@@ -36,7 +36,7 @@
 <div style="display: flex; height: 100%; width: max-content; transform: translateX({{tx}}px); will-change: transform">
 <sc-for list="{{sponsors}}" as="s" hint-placeholder-count="6">
 <div style="flex: none; width: 124px; height: 100%; padding: 0 10px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
-<sc-if value="{{s.logo}}" hint-placeholder-val="{{ false }}"><img src="{{s.logo}}" alt="{{s.name}}" draggable="false" style="pointer-events: none; max-width: 100%; max-height: min({{s.h}}px, calc(100% - 4px)); object-fit: contain; display: block"></sc-if>
+<sc-if value="{{s.logo}}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{s.logo}}" alt="{{s.name}}" draggable="false" style="pointer-events: none; max-width: 100%; max-height: min({{s.h}}px, calc(100% - 4px)); object-fit: contain; display: block"></sc-if>
 <sc-if value="{{s.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 15px; line-height: 1.1; text-align: center; color: #141414">{{s.name}}</span></sc-if>
 </div>
 </sc-for>

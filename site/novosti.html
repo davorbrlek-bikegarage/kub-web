@@ -48,7 +48,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 <div style="max-width: 1000px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-direction: column; gap: 24px">
 <sc-for list="{{items}}" as="n" hint-placeholder-count="5">
 <a href="{{n.href}}" style="display: flex; flex-wrap: wrap; background: #ffffff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414; box-shadow: 0 6px 20px rgba(20,20,20,0.06)">
-<img src="{{n.img}}" alt="{{n.alt}}" style="flex: 0 0 340px; width: 340px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: {{n.pos}}; display: block; background: #E3E8FF">
+<img loading="lazy" src="{{n.img}}" alt="{{n.alt}}" style="flex: 0 0 340px; width: 340px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: {{n.pos}}; display: block; background: #E3E8FF">
 <div style="flex: 1 1 300px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
 <span style="font-size: 13px; font-weight: 700; color: #0A2FE0">{{n.meta}}</span>
 <h2 style="margin: 0; font-size: 28px; line-height: 1.15">{{n.title}}</h2>
