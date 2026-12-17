@@ -1,0 +1,56 @@
+/* KUB – zajednička pravila za statičnu verziju (mobilni prikaz podstranica).
+   Stranice imaju inline stilove, pa ovdje ciljamo po njihovim vrijednostima. */
+html{-webkit-text-size-adjust:100%}
+@media (max-width:760px){
+  html,body{overflow-x:hidden}
+
+  /* Ukrasni žuti krugovi u zaglavljima: manji, u kutu */
+  div[aria-hidden="true"][style*="border-radius: 50%"][style*="solid rgb(255, 213, 0)"],
+  div[aria-hidden="true"][style*="border-radius: 50%"][style*="solid #FFD500"]{
+    width:190px !important;height:190px !important;right:-70px !important;top:-70px !important;border-width:30px !important}
+  /* Okrugla fotografija u zaglavlju (Uspon, XC) */
+  section > img[style*="border-radius: 50%"][style*="position: absolute"][style*="right: -50px"]{
+    width:150px !important;height:150px !important;right:-30px !important;top:-30px !important}
+  section > img[style*="border-radius: 50%"][style*="position: absolute"][style*="right: -50px"] ~ div[aria-hidden="true"]{
+    width:230px !important;height:230px !important;right:-70px !important;top:-70px !important;border-width:36px !important}
+
+  /* Unutarnji okviri i zaglavlja */
+  [style*="max-width: 1280px"][style*="padding: 0 32px"]{padding-left:16px !important;padding-right:16px !important}
+  [style*="padding: 80px 32px 64px"]{padding:132px 20px 40px !important}
+  [style*="padding: 64px 32px 56px"]{padding:110px 20px 40px !important}
+  [style*="padding: 56px 32px 96px"]{padding:32px 16px 64px !important}
+  [style*="padding: 72px 96px"]{padding:36px 22px !important}
+  [style*="padding: 72px 32px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-left:20px !important;padding-right:20px !important}
+
+  /* Kartice s velikim unutarnjim razmakom */
+  [style*="border-radius"][style*="padding: 44px"],[style*="border-radius"][style*="padding: 48px"],[style*="border-radius"][style*="padding: 40px"]{padding:26px 20px !important}
+  [style*="border-radius"][style*="padding: 36px"]{padding:24px 20px !important}
+  [style*="border-radius: 28px"]{border-radius:22px !important}
+
+  /* Mreže: sve s karticama od 260 px naviše idu u jedan stupac */
+  [style*="minmax(260px"],[style*="minmax(280px"],[style*="minmax(300px"],[style*="minmax(320px"],[style*="minmax(340px"],
+  [style*="minmax(min(100%, 320px)"],[style*="minmax(min(100%, 340px)"]{grid-template-columns:minmax(0,1fr) !important}
+  [style*="repeat(4, minmax(0"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  [style*="repeat(3, minmax(0"]{grid-template-columns:minmax(0,1fr) !important}
+  [style*="grid-column: span 2"],[style*="grid-column: span 3"],[style*="grid-column: span 4"]{grid-column:auto !important}
+  form[style*="grid"]{grid-template-columns:minmax(0,1fr) !important}
+  form[style*="grid"] > *{grid-column:auto !important}
+
+  /* Pravila privatnosti: sadržaj iznad teksta, ne sa strane */
+  [style*="grid-template-columns: 280px"]{grid-template-columns:minmax(0,1fr) !important}
+  [style*="position: sticky"]{position:static !important}
+
+  /* Naslovi i veliki brojevi */
+  h2[style*="font-size: 40px"],h2[style*="font-size: 44px"],h2[style*="font-size: 48px"]{font-size:30px !important}
+  h1{overflow-wrap:break-word}
+  h1[style*="clamp(40px"],h1[style*="clamp(44px"]{font-size:36px !important;line-height:1.02 !important}
+  [style*="font-size: 80px"]{font-size:52px !important}
+  p[style*="font-size: 19px"],p[style*="font-size: 20px"]{font-size:17px !important}
+
+  /* Tablice rezultata: vodoravno klizanje umjesto rušenja prikaza */
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+
+  /* Lightbox strelice malo uvučene */
+  button[aria-label="Prethodna fotografija"]{left:8px !important;width:44px !important;height:44px !important}
+  button[aria-label="Sljedeća fotografija"]{right:8px !important;width:44px !important;height:44px !important}
+}

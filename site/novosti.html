@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Novosti – KUB Križevci</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Novosti Križevačke udruge biciklista: utrke, vožnje, putovanja i rezultati naših članova.">
+<link rel="canonical" href="https://kub.hr/novosti.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KUB Križevci">
+<meta property="og:title" content="Novosti – KUB Križevci">
+<meta property="og:description" content="Novosti Križevačke udruge biciklista: utrke, vožnje, putovanja i rezultati naših članova.">
+<meta property="og:url" content="https://kub.hr/novosti.html">
+<meta property="og:image" content="https://kub.hr/assets/img/og-kub.jpg">
+<meta property="og:locale" content="hr_HR">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/support.js"></script>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Za prikaz stranice uključi JavaScript.</p></noscript>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F3F4FB}
+a{color:#0A2FE0}a:hover{color:#141414}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #141414; background: #F3F4FB">
+<dc-import name="Header" hint-size="100%,110px"></dc-import>
+<section style="background: #0A2FE0; color: #ffffff; position: relative; overflow: hidden; isolation: isolate">
+<img src="assets/img/9ab0977217.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none">
+<div aria-hidden="true" style="position: absolute; right: -120px; top: -120px; width: 480px; height: 480px; border-radius: 50%; border: 60px solid #FFD500; box-sizing: border-box"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 64px 32px 56px; display: flex; flex-direction: column; gap: 22px">
+<a href="index.html#novosti" style="color: #FFD500; font-weight: 700; text-decoration: none; font-size: 15px">← Naslovnica</a>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px">
+<h1 style="margin: 0; font-size: clamp(64px, 9vw, 128px); line-height: 0.9; font-weight: 900">Novosti</h1>
+<span style="font-size: 18px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #FFD500">iz udruge</span>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 620px">Vožnje, utrke, putovanja i sve što se događa u Križevačkoj udruzi biciklista. Najnovije je na vrhu.</p>
+</div>
+</section>
+<div style="max-width: 1000px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="display: flex; flex-wrap: wrap; background: #ffffff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414; box-shadow: 0 6px 20px rgba(20,20,20,0.06)">
+<img src="{{n.img}}" alt="{{n.alt}}" style="flex: 0 0 340px; width: 340px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: {{n.pos}}; display: block; background: #E3E8FF">
+<div style="flex: 1 1 300px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
+<span style="font-size: 13px; font-weight: 700; color: #0A2FE0">{{n.meta}}</span>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.15">{{n.title}}</h2>
+<p style="margin: 0; color: #4A4A4A; line-height: 1.55; font-size: 17px">{{n.text}}</p>
+<span style="font-weight: 700; color: #0A2FE0">Pročitaj više →</span>
+</div>
+</a>
+</sc-for>
+<sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Stranice novosti" style="display: flex; justify-content: center; align-items: center; gap: 8px; padding-top: 16px">
+<sc-if value="{{hasPrev}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{prev}}" style="padding: 12px 18px; border-radius: 999px; border: 1.5px solid #0A2FE0; background: #ffffff; color: #0A2FE0; font: 700 15px Inter, sans-serif; cursor: pointer">← Novije</button></sc-if>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="2">
+<button type="button" onClick="{{p.go}}" aria-current="{{p.cur}}" aria-label="Stranica {{p.n}}" style="width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #0A2FE0; background: {{p.bg}}; color: {{p.fg}}; font: 700 15px Inter, sans-serif; cursor: pointer">{{p.n}}</button>
+</sc-for>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{next}}" style="padding: 12px 18px; border-radius: 999px; border: 0; background: #0A2FE0; color: #ffffff; font: 700 15px Inter, sans-serif; cursor: pointer">Starije →</button></sc-if>
+</nav>
+</sc-if>
+</div>
+<dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  articles() {
+    // najnovije prvo
+    return [
+      {
+        "href": "novost-vukovar.html",
+        "img": "assets/img/00dce972a5.jpg",
+        "alt": "KUB-ovac u klupskom dresu kod table Vukovar",
+        "pos": "50% 42%",
+        "meta": "Udruga · 15. 11. 2026.",
+        "title": "KUB-ovci na pedalama do Vukovara",
+        "text": "Ove jeseni do Vukovara su na biciklu stigli Darko Tresk i Ivan Česi, a nešto kasnije i Igor Kuzmić."
+      },
+      {
+        "href": "novost-cro-race.html",
+        "img": "assets/img/1acad8b127.jpg",
+        "alt": "Članovi KUB-a s klupskom zastavom i zastavicama CRO Racea",
+        "pos": "50% 45%",
+        "meta": "Udruga · 27. 9. 2026.",
+        "title": "KUB uz CRO Race 2026: bodrenje u Vrbovcu i Zelini",
+        "text": "KUB-ovci su bodrili profesionalce CRO Racea u Vrbovcu i na brdskom cilju u Zelini."
+      },
+      {
+        "href": "novost-uspon-kalnik.html",
+        "img": "assets/img/a6ee750201.jpg",
+        "alt": "Natjecatelji Uspona na Kalnik na startu ispred Hotela Kalnik",
+        "pos": "50% 55%",
+        "meta": "Utrke · 20. 9. 2026.",
+        "title": "Uspješno odrađeno prvo izdanje cestovne utrke „Uspon na Kalnik”",
+        "text": "Tridesetak natjecatelja, 17,9 km i 576 m uspona do Kalnika – a KUB-ovci pet puta na pobjedničkom postolju."
+      },
+      {
+        "href": "novost-polumaraton.html",
+        "img": "assets/img/c4dca5b902.jpg",
+        "alt": "KUB-ovci na biciklima nakon polumaratona",
+        "pos": "50% 40%",
+        "meta": "Udruga · 12. 9. 2026.",
+        "title": "KUB na 17. Županijskom polumaratonu: osigurali stazu, a petero ju je i istrčalo",
+        "text": "Dio ekipe pratio je trkače na biciklima, a petero KUB-ovaca istrčalo je cijelih 21,1 km."
+      }
+    ];
+  }
+  renderVals() {
+    const per = 5;
+    const all = this.articles();
+    const total = Math.max(1, Math.ceil(all.length / per));
+    const page = Math.min(total, (this.state && this.state.page) || 1);
+    const go = (n) => () => this.setState({ page: n });
+    const pages = [];
+    for (let i = 1; i <= total; i++) {
+      pages.push({ n: i, cur: i === page ? 'page' : 'false', bg: i === page ? '#0A2FE0' : '#ffffff', fg: i === page ? '#ffffff' : '#0A2FE0', go: go(i) });
+    }
+    return {
+      items: all.slice((page - 1) * per, page * per),
+      pages: pages,
+      multi: total > 1,
+      hasPrev: page > 1,
+      hasNext: page < total,
+      prev: go(page - 1),
+      next: go(page + 1)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>KUB header</title>
+<script src="assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}
+.kh-nav a.kh-link:hover{background:rgba(255,255,255,0.16) !important}
+.kh-nav .kh-ev:hover{background:rgba(255,255,255,0.24) !important}
+.kh-nav a.kh-cta:hover{background:#ffffff !important;color:#0A2FE0 !important}
+@media (max-width: 760px){
+.kh-row{padding:10px 16px !important;gap:8px 12px !important}
+.kh-circle{width:60px !important;height:60px !important}
+.kh-circle img{width:47px !important;height:58px !important}
+.kh-name{font-size:15px !important}
+.kh-brand-bg{left:30px !important;height:46px !important}
+.kh-nav,.kh-drop{display:none !important}
+.kh-burger{display:flex !important;margin-left:auto}
+.kh-sponsors{order:3;flex:1 1 100% !important;min-width:0 !important;height:52px !important}
+}
+@media (min-width: 761px){.kh-mobile{display:none !important}}
+</style>
+</helmet>
+<header style="position: relative; z-index: 20; background: #ffffff; border-bottom: 4px solid #FFD500; font-family: Inter, system-ui, sans-serif; color: #141414">
+<div class="kh-row" style="max-width: 1640px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #141414; position: relative; isolation: isolate; padding-right: 22px">
+<span class="kh-brand-bg" aria-hidden="true" style="position: absolute; left: 48px; right: 0; top: 50%; transform: translateY(-50%); height: 66px; border-radius: 999px; background: linear-gradient(100deg, #FFC800 0%, #FFD500 45%, #FFE15A 100%); box-shadow: 0 6px 16px rgba(255,190,0,0.28); z-index: -1; pointer-events: none"></span>
+<span class="kh-circle" style="width: 96px; height: 96px; border-radius: 50%; background: #032EEE; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; box-shadow: 0 0 0 4px #ffffff, 0 6px 16px rgba(10,47,224,0.25)"><img src="assets/img/b32ef6a5a1.jpg" alt="KUB – Križevačka udruga biciklista" style="width: 75px; height: 93px; flex: none; object-fit: cover; display: block"></span>
+<span class="kh-name" style="font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 18px; line-height: 1.15; color: #0A2FE0">Križevačka udruga<br>biciklista</span>
+</a>
+<div class="kh-sponsors" aria-label="Sponzori" role="region" onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerCancel="{{dragEnd}}" style="flex: 1 1 0; min-width: 380px; height: 64px; overflow: hidden; cursor: {{kursor}}; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%)">
+<div style="display: flex; height: 100%; width: max-content; transform: translateX({{tx}}px); will-change: transform">
+<sc-for list="{{sponsors}}" as="s" hint-placeholder-count="6">
+<div style="flex: none; width: 124px; height: 100%; padding: 0 10px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{s.logo}}" hint-placeholder-val="{{ false }}"><img src="{{s.logo}}" alt="{{s.name}}" draggable="false" style="pointer-events: none; max-width: 100%; max-height: {{s.h}}px; object-fit: contain; display: block"></sc-if>
+<sc-if value="{{s.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 15px; line-height: 1.1; text-align: center; color: #141414">{{s.name}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<nav class="kh-nav" aria-label="Glavna navigacija" style="display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin-left: auto; flex: none; padding: 7px; border-radius: 999px; background: linear-gradient(100deg, #3A5BFF 0%, #0A2FE0 50%, #0623C4 100%); box-shadow: 0 6px 16px rgba(10,47,224,0.25)">
+<a href="{{home}}#o-nama" class="kh-link" style="padding: 11px 14px; border-radius: 999px; text-decoration: none; color: #ffffff; font-weight: 600; font-size: 15px">O nama</a>
+<button type="button" class="kh-ev" onClick="{{toggle}}" aria-expanded="{{open}}" style="display: flex; align-items: center; gap: 6px; padding: 11px 14px; border: 1.5px solid rgba(255,255,255,0.4); border-radius: 999px; background: rgba(255,255,255,0.12); color: #ffffff; font: 600 15px Inter, sans-serif; cursor: pointer">Događaji
+<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+<a href="{{home}}#staze" class="kh-link" style="padding: 11px 14px; border-radius: 999px; text-decoration: none; color: #ffffff; font-weight: 600; font-size: 15px">Staze</a>
+<a href="novosti.html" class="kh-link" style="padding: 11px 14px; border-radius: 999px; text-decoration: none; color: #ffffff; font-weight: 600; font-size: 15px">Novosti</a>
+<a href="clanstvo.html" class="kh-cta" style="padding: 11px 18px; border-radius: 999px; text-decoration: none; color: #0A2FE0; background: #FFD500; font-weight: 700; font-size: 15px">Članstvo</a>
+</nav>
+<button type="button" class="kh-burger" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="{{menuLabel}}" style="display: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #3A5BFF, #0A2FE0 55%, #0623C4); box-shadow: 0 6px 16px rgba(10,47,224,0.25); color: #ffffff; align-items: center; justify-content: center; cursor: pointer; flex: none">
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></sc-if>
+</button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav class="kh-mobile" aria-label="Izbornik" style="border-top: 1px solid #E2E5F2; padding: 8px 12px 16px; display: flex; flex-direction: column; background: #ffffff">
+<a href="{{home}}#o-nama" onClick="{{closeMenu}}" style="display: block; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414; font-weight: 700; font-size: 18px">O nama</a>
+<span style="display: block; padding: 14px 16px 4px; font-weight: 700; font-size: 18px">Događaji</span>
+<a href="gran-fondo.html" onClick="{{closeMenu}}" style="display: block; padding: 10px 16px 10px 30px; border-radius: 14px; text-decoration: none; color: #4A4A4A; font-weight: 600; font-size: 15px">Gran Fondo Križevci</a>
+<a href="uspon-kalnik.html" onClick="{{closeMenu}}" style="display: block; padding: 10px 16px 10px 30px; border-radius: 14px; text-decoration: none; color: #4A4A4A; font-weight: 600; font-size: 15px">Uspon na Kalnik</a>
+<a href="xc-mtb.html" onClick="{{closeMenu}}" style="display: block; padding: 10px 16px 10px 30px; border-radius: 14px; text-decoration: none; color: #4A4A4A; font-weight: 600; font-size: 15px">XC MTB</a>
+<a href="{{home}}#voznje" onClick="{{closeMenu}}" style="display: block; padding: 10px 16px 10px 30px; border-radius: 14px; text-decoration: none; color: #4A4A4A; font-weight: 600; font-size: 15px">Vožnje srijedom i nedjeljom</a>
+<a href="{{home}}#staze" onClick="{{closeMenu}}" style="display: block; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414; font-weight: 700; font-size: 18px">Staze</a>
+<a href="clanstvo.html" onClick="{{closeMenu}}" style="display: block; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414; font-weight: 700; font-size: 18px">Članstvo</a>
+<a href="novosti.html" onClick="{{closeMenu}}" style="display: block; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414; font-weight: 700; font-size: 18px">Novosti</a>
+</nav>
+</sc-if>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div class="kh-drop" style="position: absolute; top: 100%; right: max(24px, calc((100% - 1640px) / 2 + 290px)); width: 360px; margin-top: 8px; background: #ffffff; border: 1px solid #E2E5F2; border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,0.14); padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<a href="gran-fondo.html" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414; background: #EEF1FD"><strong style="font-size: 15px">Gran Fondo Križevci</strong><span style="font-size: 13px; color: #4A4A4A">Cestovna utrka · prijave, najave, galerija</span></a>
+<a href="uspon-kalnik.html" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414"><strong style="font-size: 15px">Uspon na Kalnik</strong><span style="font-size: 13px; color: #4A4A4A">Cestovna utrka · prijave, najave, galerija</span></a>
+<a href="xc-mtb.html" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414"><strong style="font-size: 15px">XC MTB</strong><span style="font-size: 13px; color: #4A4A4A">Cross-country MTB utrka · prijave, najave, galerija</span></a>
+<a href="{{home}}#voznje" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: #141414"><strong style="font-size: 15px">Vožnje srijedom i nedjeljom</strong><span style="font-size: 13px; color: #4A4A4A">Grupne vožnje za sve razine</span></a>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"home":{"editor":null,"default":"index.html"},"startOpen":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":300}}'>
+class Component extends DCLogic {
+  sponsorList() {
+    return [
+      { name: 'Grad Križevci', logo: 'assets/img/c0a29c05b1.png', h: 62 },
+      { name: 'Robin', logo: 'assets/img/fac748f7bc.png' },
+      { name: 'Hotel Kalnik', logo: 'assets/img/4b1bfb300e.png' },
+      { name: 'Radnik', logo: 'assets/img/ff99845238.png' },
+      { name: 'mer', logo: 'assets/img/d262ba8f5c.png' },
+      { name: 'Antique Blades Store', logo: 'assets/img/b60da0edf6.png' },
+      { name: 'Mariva', logo: 'assets/img/d9c9638914.png', h: 40 },
+      { name: 'Sub monte', logo: 'assets/img/c1b4b1fdc5.png', h: 46 },
+      { name: 'Servis bicikla Bike Garage', logo: 'assets/img/c8e588db6b.png' }
+    ];
+  }
+  // Traka sponzora: sama klizi ulijevo; mišem ili prstom se može povlačiti, a nakon brzog zamaha ubrza pa se polako vrati na osnovnu brzinu.
+  componentDidMount() {
+    const w = this.sponsorList().length * 124;
+    this._w = w;
+    this._base = 0.02; // px po ms
+    this._v = this._base;
+    this._off = -150;
+    this._drag = null;
+    let last = performance.now();
+    const step = (t) => {
+      const dt = Math.min(50, Math.max(0, t - last));
+      last = t;
+      if (!this._drag) {
+        const k = 1 - Math.pow(0.9975, dt);
+        this._v += (this._base - this._v) * k;
+        this._off += this._v * dt;
+      }
+      this._off = ((this._off % w) + w) % w;
+      this.setState({ offset: this._off });
+      this._raf = requestAnimationFrame(step);
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); }
+  renderVals() {
+    const menuOpen = !!(this.state && this.state.menuOpen);
+    const open = this.state && this.state.open !== undefined ? this.state.open : (this.props.startOpen ?? false);
+    const base = this.sponsorList();
+    const list = base.concat(base).map((s) => ({ name: s.name, logo: s.logo || '', noLogo: !s.logo, h: s.h || 52 }));
+    const off = this.state && typeof this.state.offset === 'number' ? this.state.offset : -150;
+    return {
+      home: this.props.home ?? 'index.html',
+      open: open,
+      toggle: () => this.setState({ open: !open }),
+      menuOpen: menuOpen,
+      menuClosed: !menuOpen,
+      menuLabel: menuOpen ? 'Zatvori izbornik' : 'Otvori izbornik',
+      toggleMenu: () => this.setState({ menuOpen: !menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      sponsors: list,
+      tx: Math.round(-off * 10) / 10,
+      kursor: this.state && this.state.vucem ? 'grabbing' : 'grab',
+      dragStart: (e) => {
+        const now = performance.now();
+        this._drag = { x: e.clientX, off: this._off, lx: e.clientX, lt: now, vel: 0 };
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        this.setState({ vucem: true });
+      },
+      dragMove: (e) => {
+        const d = this._drag;
+        if (!d) return;
+        const now = performance.now();
+        const dtm = Math.max(1, now - d.lt);
+        d.vel = 0.7 * (-(e.clientX - d.lx) / dtm) + 0.3 * d.vel;
+        d.lx = e.clientX;
+        d.lt = now;
+        this._off = d.off - (e.clientX - d.x);
+      },
+      dragEnd: () => {
+        const d = this._drag;
+        if (!d) return;
+        this._drag = null;
+        let v = performance.now() - d.lt > 90 ? this._base : d.vel;
+        this._v = Math.max(-3, Math.min(3, v));
+        this.setState({ vucem: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
