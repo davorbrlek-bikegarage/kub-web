@@ -10,7 +10,7 @@
     if(r && (r.innerText||'').replace(/\s/g,'').length>200) return;
     var d=document.createElement('div');
     d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#F3F4FB;color:#141414;font:16px/1.5 -apple-system,Helvetica,Arial,sans-serif;padding:32px 22px;overflow:auto');
-    d.innerHTML='<p style="font-size:22px;font-weight:700;color:#0A2FE0;margin:0 0 12px">Stranica se nije učitala</p><p style="margin:0 0 16px">Pokušaj osvježiti stranicu. Ako se ponovi, pošalji snimku ovog zaslona na krizevacka.udruga.biciklista@gmail.com.</p><button type="button" style="padding:12px 20px;border:0;border-radius:999px;background:#0A2FE0;color:#fff;font-weight:700;font-size:16px">Osvježi</button><pre style="margin-top:20px;white-space:pre-wrap;font-size:12px;color:#4A4A4A"></pre>';
+    d.innerHTML='<p style="font-size:22px;font-weight:700;color:#0A2FE0;margin:0 0 12px">Stranica se nije učitala</p><p style="margin:0 0 16px">Pokušaj osvježiti stranicu. Ako se ponovi, pošalji snimku ovog zaslona na info@kub.hr.</p><button type="button" style="padding:12px 20px;border:0;border-radius:999px;background:#0A2FE0;color:#fff;font-weight:700;font-size:16px">Osvježi</button><pre style="margin-top:20px;white-space:pre-wrap;font-size:12px;color:#4A4A4A"></pre>';
     d.querySelector('button').onclick=function(){ location.reload(); };
     d.querySelector('pre').textContent=(navigator.userAgent+'\n'+(r?'root: da':'root: ne')+'\n\n'+(E.join('\n\n')||'bez prijavljene greške'));
     document.body.appendChild(d);

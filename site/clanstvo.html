@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=dd1d0d0eaa">
 <link rel="stylesheet" href="assets/site.css?v=4839e07f02">
-<script src="assets/diag.js?v=0b9a630d6e"></script>
+<script src="assets/diag.js?v=1470da2ea9"></script>
 <script src="assets/support.js?v=d54fcc19f1"></script>
 </head>
 <body>
@@ -108,7 +108,7 @@ li{margin-bottom:8px}
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: #FFD500">PRISTUPNICA POSLANA</p>
 <h3 style="margin: 0; font-size: 32px">Hvala, {{f.ime}}! Dobro došao/la u KUB.</h3>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 720px">Na <strong>{{f.email}}</strong> smo ti poslali e-mail s podacima za uplatu i barkodom za mobilno bankarstvo. Tvoja članarina za {{godina}}. iznosi <strong style="color: #FFD500">{{iznosTxt}}</strong> ({{razlog}}).</p>
-<p style="margin: 0; font-size: 15px; color: #E3E8FF">Mail nije stigao? Provjeri neželjenu poštu ili nam piši na krizevacka.udruga.biciklista@gmail.com.</p>
+<p style="margin: 0; font-size: 15px; color: #E3E8FF">Mail nije stigao? Provjeri neželjenu poštu ili nam piši na info@kub.hr.</p>
 <button type="button" onClick="{{reset}}" style="align-self: flex-start; padding: 12px 22px; border: 0; border-radius: 999px; background: #FFD500; color: #141414; font: 700 15px Inter, sans-serif; cursor: pointer">Nova pristupnica</button>
 </div>
 </sc-if>
@@ -221,8 +221,8 @@ class Component extends DCLogic {
           body: JSON.stringify(podaci)
         }).then((r) => r.json()).then((odg) => {
           if (odg && odg.ok) this.setState({ salje: false, done: true });
-          else this.setState({ salje: false, greske: [(odg && odg.greska) || 'Slanje nije uspjelo. Pokušaj ponovno ili nam piši na krizevacka.udruga.biciklista@gmail.com.'] });
-        }).catch(() => this.setState({ salje: false, greske: ['Slanje nije uspjelo – provjeri internetsku vezu i pokušaj ponovno. Ako se ponovi, piši nam na krizevacka.udruga.biciklista@gmail.com.'] }));
+          else this.setState({ salje: false, greske: [(odg && odg.greska) || 'Slanje nije uspjelo. Pokušaj ponovno ili nam piši na info@kub.hr.'] });
+        }).catch(() => this.setState({ salje: false, greske: ['Slanje nije uspjelo – provjeri internetsku vezu i pokušaj ponovno. Ako se ponovi, piši nam na info@kub.hr.'] }));
       },
       reset: () => this.setState({ f: this.prazno(), greske: [], done: false, salje: false })
     };
