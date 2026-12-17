@@ -5,7 +5,26 @@
   window.addEventListener('error',function(e){ add((e.message||'error')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||'')); },true);
   window.addEventListener('unhandledrejection',function(e){ var r=e.reason; add('promise: '+(r&&(r.stack||r.message)||r)); });
   var ce=console.error; console.error=function(){ try{ add(Array.prototype.map.call(arguments,function(a){return a&&a.stack?a.stack:String(a);}).join(' ')); }catch(x){} return ce.apply(console,arguments); };
+  // snimka sadržaja (#kub-prerender) ostaje dok se stranica ne iscrta, pa se makne
+  function swap(){
+    var p=document.getElementById('kub-prerender'), r=document.getElementById('dc-root');
+    if(!p) return true;
+    if(r && (r.innerText||'').replace(/\s/g,'').length>200){
+      p.parentNode.removeChild(p);
+      var c=document.getElementById('kub-prerender-css'); if(c) c.parentNode.removeChild(c);
+      return true;
+    }
+    return false;
+  }
+  if(window.MutationObserver){
+    var q=0, mo=new MutationObserver(function(){
+      if(q) return; q=1;
+      (window.requestAnimationFrame||setTimeout)(function(){ q=0; if(swap()) mo.disconnect(); });
+    });
+    mo.observe(document.documentElement,{childList:true,subtree:true});
+  }
   setTimeout(function(){
+    if(document.getElementById('kub-prerender')) return; // JS nije uspio, ali sadržaj je vidljiv
     var r=document.getElementById('dc-root');
     if(r && (r.innerText||'').replace(/\s/g,'').length>200) return;
     var d=document.createElement('div');

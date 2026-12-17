@@ -54,3 +54,4 @@ html{-webkit-text-size-adjust:100%}
   button[aria-label="Prethodna fotografija"]{left:8px !important;width:44px !important;height:44px !important}
   button[aria-label="Sljedeća fotografija"]{right:8px !important;width:44px !important;height:44px !important}
 }
+x-dc{display:none}
