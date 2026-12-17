@@ -18,26 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=dd1d0d0eaa">
 <link rel="stylesheet" href="assets/site.css?v=4839e07f02">
-<script>
-(function(){
-  if(window.__kubDiag) return; window.__kubDiag=1;
-  var E=[];
-  function add(m){ if(E.length<8) E.push(String(m).slice(0,300)); }
-  window.addEventListener('error',function(e){ add((e.message||'error')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||'')); },true);
-  window.addEventListener('unhandledrejection',function(e){ var r=e.reason; add('promise: '+(r&&(r.stack||r.message)||r)); });
-  var ce=console.error; console.error=function(){ try{ add(Array.prototype.map.call(arguments,function(a){return a&&a.stack?a.stack:String(a);}).join(' ')); }catch(x){} return ce.apply(console,arguments); };
-  setTimeout(function(){
-    var r=document.getElementById('dc-root');
-    if(r && (r.innerText||'').replace(/\s/g,'').length>200) return;
-    var d=document.createElement('div');
-    d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#F3F4FB;color:#141414;font:16px/1.5 -apple-system,Helvetica,Arial,sans-serif;padding:32px 22px;overflow:auto');
-    d.innerHTML='<p style="font-size:22px;font-weight:700;color:#0A2FE0;margin:0 0 12px">Stranica se nije učitala</p><p style="margin:0 0 16px">Pokušaj osvježiti stranicu. Ako se ponovi, pošalji snimku ovog zaslona na krizevacka.udruga.biciklista@gmail.com.</p><button type="button" style="padding:12px 20px;border:0;border-radius:999px;background:#0A2FE0;color:#fff;font-weight:700;font-size:16px">Osvježi</button><pre style="margin-top:20px;white-space:pre-wrap;font-size:12px;color:#4A4A4A"></pre>';
-    d.querySelector('button').onclick=function(){ location.reload(); };
-    d.querySelector('pre').textContent=(navigator.userAgent+'\n'+(r?'root: da':'root: ne')+'\n\n'+(E.join('\n\n')||'bez prijavljene greške'));
-    document.body.appendChild(d);
-  },6000);
-})();
-</script>
+<script src="assets/diag.js?v=0b9a630d6e"></script>
 <script src="assets/support.js?v=d54fcc19f1"></script>
 </head>
 <body>
@@ -132,7 +113,7 @@ li{margin-bottom:8px}
 </div>
 </sc-if>
 <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
-<form onSubmit="{{submit}}" novalidate="" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<form onSubmit="{{submit}}" novalidate="" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px"><div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden"><label for="kub-pp-web">Ne ispunjavaj ovo polje</label><input id="kub-pp-web" name="web" type="text" tabindex="-1" autocomplete="off" value=""></div>
 <label>Ime<input type="text" autocomplete="given-name" value="{{f.ime}}" onChange="{{on.ime}}"></label>
 <label>Prezime<input type="text" autocomplete="family-name" value="{{f.prezime}}" onChange="{{on.prezime}}"></label>
 <label>OIB<input type="text" inputmode="numeric" maxlength="11" value="{{f.oib}}" onChange="{{on.oib}}"></label>
@@ -205,6 +186,7 @@ class Component extends DCLogic {
     return g;
   }
   renderVals() {
+    if (!this._t0) this._t0 = Date.now();
     const f = this.forma();
     const t = this.danas();
     const godina = t.m === 12 ? t.g + 1 : t.g;
@@ -229,7 +211,10 @@ class Component extends DCLogic {
         const g = this.provjeri(f);
         if (g.length) { this.setState({ greske: g }); return; }
         this.setState({ greske: [], salje: true });
-        const podaci = Object.assign({}, f, { web: '' });
+        let zamka = '';
+        try { const z = document.getElementById('kub-pp-web'); zamka = z ? z.value : ''; } catch (err) {}
+        if (!this._t0) this._t0 = Date.now();
+        const podaci = Object.assign({}, f, { web: zamka, trajanje: Date.now() - this._t0 });
         fetch('https://script.google.com/macros/s/AKfycbyWAddG05lagJlqcK3cVvw4IwL5rM9mCNRt5C2JBVrscJkTRarajTefYfkZXKB9OlUC/exec', {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
