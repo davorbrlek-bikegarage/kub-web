@@ -2,4 +2,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/kub/public_html/
-    - /bin/cp -R site/. $DEPLOYPATH
+    - /bin/chmod -R u+w $DEPLOYPATH
+    - /bin/cp -Rf site/. $DEPLOYPATH
+    - /usr/bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} +
+    - /usr/bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} +
