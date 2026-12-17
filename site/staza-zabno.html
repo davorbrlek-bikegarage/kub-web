@@ -11,7 +11,7 @@
 <meta property="og:title" content="Sveti Ivan Žabno – cestovna ruta – KUB Križevci">
 <meta property="og:description" content="Cestovna ruta Križevci – Sveti Ivan Žabno: karta, visinski profil i GPX za preuzimanje.">
 <meta property="og:url" content="https://kub.hr/staza-zabno.html">
-<meta property="og:image" content="https://kub.hr/assets/img/a76a24b5e1.jpg">
+<meta property="og:image" content="https://kub.hr/assets/img/og-kub.jpg">
 <meta property="og:locale" content="hr_HR">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -29,7 +29,11 @@
 body{margin:0;background:#F3F4FB}
 a{color:#0A2FE0}a:hover{color:#141414}
 h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em}
-@media (max-width: 760px){.ks-rwgps{height:520px !important}}
+@media (max-width: 760px){.ks-map{height:440px !important}}
+.ks-map.leaflet-grab{cursor:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%230A2FE0%22%20stroke%3D%22%230A2FE0%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%229.100000000000001%22%20y%3D%226%22%20width%3D%223.4%22%20height%3D%2213%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-22%2010.8%2019%29%22%2F%3E%3Crect%20x%3D%2212.600000000000001%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-7%2014.3%2018%29%22%2F%3E%3Crect%20x%3D%2216.3%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%287%2018%2018%29%22%2F%3E%3Crect%20x%3D%2219.650000000000002%22%20y%3D%227%22%20width%3D%223.3%22%20height%3D%2212%22%20rx%3D%221.65%22%20transform%3D%22rotate%2822%2021.3%2019%29%22%2F%3E%3Crect%20x%3D%228.25%22%20y%3D%2213%22%20width%3D%223.5%22%20height%3D%2210%22%20rx%3D%221.75%22%20transform%3D%22rotate%28-62%2010%2023%29%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%229.100000000000001%22%20y%3D%226%22%20width%3D%223.4%22%20height%3D%2213%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-22%2010.8%2019%29%22%2F%3E%3Crect%20x%3D%2212.600000000000001%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-7%2014.3%2018%29%22%2F%3E%3Crect%20x%3D%2216.3%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%287%2018%2018%29%22%2F%3E%3Crect%20x%3D%2219.650000000000002%22%20y%3D%227%22%20width%3D%223.3%22%20height%3D%2212%22%20rx%3D%221.65%22%20transform%3D%22rotate%2822%2021.3%2019%29%22%2F%3E%3Crect%20x%3D%228.25%22%20y%3D%2213%22%20width%3D%223.5%22%20height%3D%2210%22%20rx%3D%221.75%22%20transform%3D%22rotate%28-62%2010%2023%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) 16 16, grab}
+.ks-map.leaflet-dragging,.ks-map.leaflet-dragging .leaflet-interactive{cursor:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%230A2FE0%22%20stroke%3D%22%230A2FE0%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228.5%22%20y%3D%2213%22%20width%3D%2215%22%20height%3D%2214%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%228.799999999999999%22%20y%3D%2211%22%20width%3D%223.6%22%20height%3D%226%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2010.6%2017%29%22%2F%3E%3Crect%20x%3D%2212.399999999999999%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2014.2%2016.5%29%22%2F%3E%3Crect%20x%3D%2216.0%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2017.8%2016.5%29%22%2F%3E%3Crect%20x%3D%2219.6%22%20y%3D%2211%22%20width%3D%223.4%22%20height%3D%226%22%20rx%3D%221.7%22%20transform%3D%22rotate%280%2021.3%2017%29%22%2F%3E%3Crect%20x%3D%227.8%22%20y%3D%2215%22%20width%3D%223.4%22%20height%3D%227%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-55%209.5%2022%29%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Crect%20x%3D%228.5%22%20y%3D%2213%22%20width%3D%2215%22%20height%3D%2214%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%228.799999999999999%22%20y%3D%2211%22%20width%3D%223.6%22%20height%3D%226%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2010.6%2017%29%22%2F%3E%3Crect%20x%3D%2212.399999999999999%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2014.2%2016.5%29%22%2F%3E%3Crect%20x%3D%2216.0%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2017.8%2016.5%29%22%2F%3E%3Crect%20x%3D%2219.6%22%20y%3D%2211%22%20width%3D%223.4%22%20height%3D%226%22%20rx%3D%221.7%22%20transform%3D%22rotate%280%2021.3%2017%29%22%2F%3E%3Crect%20x%3D%227.8%22%20y%3D%2215%22%20width%3D%223.4%22%20height%3D%227%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-55%209.5%2022%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) 16 16, grabbing}
+.ks-map .leaflet-control-attribution{font-size:11px}
+.ks-map .leaflet-control-zoom a{color:#0A2FE0}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #141414; background: #F3F4FB">
@@ -61,7 +65,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 </div>
 </div>
 <div style="background: #ffffff; border-radius: 28px; overflow: hidden">
-<sc-if value="{{kartaZatvorena}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{otvoriKartu}}" aria-label="Prikaži interaktivnu kartu rute (Ride with GPS)" style="display: block; position: relative; width: 100%; max-width: 607px; margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer"><img src="assets/img/a76a24b5e1.jpg" alt="Karta kružne rute Sveti Ivan Žabno: iz Križevaca preko Cubinca, Poljane Križevačke i Brezovljana do Svetog Ivana Žabna, povratak preko Treme i Đurđica" style="width: 100%; height: auto; display: block; filter: saturate(0.85)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10,47,224,0.12)"><span style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #0A2FE0; color: #ffffff; font-weight: 700; font-size: 17px; box-shadow: 0 10px 26px rgba(10,47,224,0.35)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>Prikaži interaktivnu kartu</span></span></button><p style="margin: 0; padding: 12px 20px 16px; text-align: center; font-size: 13px; color: #4A4A4A">Karta se učitava s Ride with GPS tek nakon klika; tada vrijede i njihova pravila o kolačićima.</p></sc-if><sc-if value="{{kartaOtvorena}}" hint-placeholder-val="{{ false }}"><iframe class="ks-rwgps" src="https://ridewithgps.com/embeds?type=route&amp;id=58123089&amp;metricUnits=true&amp;sampleGraph=true" title="Interaktivna karta rute na Ride with GPS" loading="lazy" style="display: block; width: 100%; height: 640px; border: 0" allowfullscreen=""></iframe></sc-if>
+<div id="ks-map" class="ks-map" role="region" aria-label="Interaktivna karta rute: kotačić miša za zoom, povuci za pomicanje" style="width: 100%; height: 600px; background: #E3E8FF; color: #4A4A4A; z-index: 0"></div>
 </div>
 </section>
 
@@ -81,14 +85,39 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
 class Component extends DCLogic {
+  gpx() { return 'assets/gpx/sveti-ivan-zabno.gpx'; }
   renderVals() {
-    const otvorena = !!(this.state && this.state.karta);
-    return {
-      kartaOtvorena: otvorena,
-      kartaZatvorena: !otvorena,
-      otvoriKartu: () => this.setState({ karta: true })
-    };
+    if (!this._kartaT) this._kartaT = setTimeout(() => this.karta(), 0);
+    return {};
   }
+  karta() {
+    if (this._kartaGotova) return;
+    const el = document.getElementById('ks-map');
+    if (!el) { this._kartaPokusaj = (this._kartaPokusaj || 0) + 1; if (this._kartaPokusaj < 40) setTimeout(() => this.karta(), 150); return; }
+    this._kartaGotova = true;
+    const lf = window.__kubLeaflet || (window.__kubLeaflet = new Promise((res, rej) => {
+      if (window.L) { res(window.L); return; }
+      const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'assets/leaflet/leaflet.css'; document.head.appendChild(c);
+      const s = document.createElement('script'); s.src = 'assets/leaflet/leaflet.js'; s.onload = () => res(window.L); s.onerror = rej; document.head.appendChild(s);
+    }));
+    Promise.all([lf, fetch(this.gpx()).then((r) => r.text())]).then(([L, txt]) => {
+      const xml = new DOMParser().parseFromString(txt, 'application/xml');
+      let pts = [...xml.getElementsByTagName('trkpt')];
+      if (!pts.length) pts = [...xml.getElementsByTagName('rtept')];
+      const ll = pts.map((p) => [parseFloat(p.getAttribute('lat')), parseFloat(p.getAttribute('lon'))]).filter((p) => isFinite(p[0]) && isFinite(p[1]));
+      if (!ll.length) return;
+      const dodir = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const map = L.map(el, { scrollWheelZoom: true, dragging: !dodir, touchZoom: true, zoomSnap: 0.25, wheelPxPerZoomLevel: 90 });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+      L.polyline(ll, { color: '#ffffff', weight: 9, opacity: 0.9, interactive: false }).addTo(map);
+      const linija = L.polyline(ll, { color: '#D32F2F', weight: 5, interactive: false }).addTo(map);
+      const a = ll[0], b = ll[ll.length - 1];
+      if (map.distance(a, b) > 300) L.circleMarker(b, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#141414', fillOpacity: 1 }).addTo(map).bindTooltip('Cilj');
+      L.circleMarker(a, { radius: 9, color: '#ffffff', weight: 3, fillColor: '#1A8F3C', fillOpacity: 1 }).addTo(map).bindTooltip('Start');
+      map.fitBounds(linija.getBounds(), { padding: [28, 28] });
+    }).catch(() => { el.textContent = 'Karta se trenutno ne može učitati. Rutu možeš otvoriti na Ride with GPS ili preuzeti GPX.'; el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center'; el.style.padding = '24px'; el.style.textAlign = 'center'; });
+  }
+
 }
 </script>
 </body>
