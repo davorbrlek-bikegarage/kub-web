@@ -124,8 +124,8 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;letter-spacing:-0.02em
 <button type="button" onClick="{{novije}}" aria-label="Novije vožnje" aria-disabled="{{nemaNovijih}}" class="km-vz-btn" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #0A2FE0; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{opNovije}}; transition: opacity 250ms, transform 200ms; box-shadow: 0 6px 16px rgba(10,47,224,0.25)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
 </div>
-<div class="km-vz-view" style="overflow: hidden; margin: -10px; padding: 10px">
-<div class="km-vz-track" style="display: flex; gap: 16px; transform: translateX(calc({{pomak}} * -1 * (100% + 16px) / {{vidljivo}})); transition: transform 650ms cubic-bezier(0.22, 0.8, 0.2, 1); will-change: transform">
+<div class="km-vz-view" onPointerDown="{{vzStart}}" onPointerMove="{{vzMove}}" onPointerUp="{{vzEnd}}" onPointerCancel="{{vzEnd}}" style="overflow: hidden; margin: -10px; padding: 10px; cursor: {{vzKursor}}; touch-action: pan-y; user-select: none; -webkit-user-select: none">
+<div class="km-vz-track" style="display: flex; gap: 16px; transform: translateX(calc({{pomak}} * -1 * (100% + 16px) / {{vidljivo}} + {{vzDrag}}px)); transition: {{vzTrans}}; will-change: transform">
 <sc-for list="{{voznje}}" as="r" hint-placeholder-count="3">
 <div class="km-vz-card" style="flex: 0 0 calc((100% - 32px) / 3); box-sizing: border-box; background: #ffffff; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; opacity: {{r.op}}; transform: scale({{r.sc}}); transition: opacity 500ms ease, transform 650ms cubic-bezier(0.22, 0.8, 0.2, 1)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><strong style="font-family: Archivo, sans-serif; font-stretch: 118%; font-size: 22px; color: #0A2FE0">{{r.dan}}</strong><span style="padding: 4px 10px; border: 2px solid {{r.boja}}; border-radius: 8px; color: {{r.boja}}; background: {{r.pozadina}}; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-6deg); display: inline-block">{{r.pecat}}</span></div><span style="font-weight: 600">{{r.datum}}</span><span style="display: flex; align-items: center; gap: 10px; margin: 4px 0 2px"><span style="padding: 5px 12px; border-radius: 8px; background: {{r.tipBg}}; color: {{r.tipFg}}; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">{{r.tip}}</span><span style="font-size: 15px; font-weight: 600; color: #141414">{{r.km}}</span></span><span style="font-size: 14px; color: #4A4A4A">{{r.ruta}}</span><span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><sc-for list="{{r.grupe}}" as="g" hint-placeholder-count="1"><span style="padding: 4px 10px; border-radius: 999px; background: {{g.bg}}; color: {{g.fg}}; font-size: 12px; font-weight: 700">{{g.naziv}}</span></sc-for></span></div>
 </sc-for>
@@ -312,6 +312,12 @@ class Component extends DCLogic {
       }
     ];
   }
+  // Kursor ruke za slidere: otvoreni dlan iznad, stisnuta šaka dok se vuče.
+  ruka(stisnuto) {
+    return stisnuto
+      ? 'url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%230A2FE0%22%20stroke%3D%22%230A2FE0%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228.5%22%20y%3D%2213%22%20width%3D%2215%22%20height%3D%2214%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%228.799999999999999%22%20y%3D%2211%22%20width%3D%223.6%22%20height%3D%226%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2010.6%2017%29%22%2F%3E%3Crect%20x%3D%2212.399999999999999%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2014.2%2016.5%29%22%2F%3E%3Crect%20x%3D%2216.0%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2017.8%2016.5%29%22%2F%3E%3Crect%20x%3D%2219.6%22%20y%3D%2211%22%20width%3D%223.4%22%20height%3D%226%22%20rx%3D%221.7%22%20transform%3D%22rotate%280%2021.3%2017%29%22%2F%3E%3Crect%20x%3D%227.8%22%20y%3D%2215%22%20width%3D%223.4%22%20height%3D%227%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-55%209.5%2022%29%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Crect%20x%3D%228.5%22%20y%3D%2213%22%20width%3D%2215%22%20height%3D%2214%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%228.799999999999999%22%20y%3D%2211%22%20width%3D%223.6%22%20height%3D%226%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2010.6%2017%29%22%2F%3E%3Crect%20x%3D%2212.399999999999999%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2014.2%2016.5%29%22%2F%3E%3Crect%20x%3D%2216.0%22%20y%3D%229.5%22%20width%3D%223.6%22%20height%3D%227%22%20rx%3D%221.8%22%20transform%3D%22rotate%280%2017.8%2016.5%29%22%2F%3E%3Crect%20x%3D%2219.6%22%20y%3D%2211%22%20width%3D%223.4%22%20height%3D%226%22%20rx%3D%221.7%22%20transform%3D%22rotate%280%2021.3%2017%29%22%2F%3E%3Crect%20x%3D%227.8%22%20y%3D%2215%22%20width%3D%223.4%22%20height%3D%227%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-55%209.5%2022%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) 16 16, grabbing'
+      : 'url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%230A2FE0%22%20stroke%3D%22%230A2FE0%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%229.100000000000001%22%20y%3D%226%22%20width%3D%223.4%22%20height%3D%2213%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-22%2010.8%2019%29%22%2F%3E%3Crect%20x%3D%2212.600000000000001%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-7%2014.3%2018%29%22%2F%3E%3Crect%20x%3D%2216.3%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%287%2018%2018%29%22%2F%3E%3Crect%20x%3D%2219.650000000000002%22%20y%3D%227%22%20width%3D%223.3%22%20height%3D%2212%22%20rx%3D%221.65%22%20transform%3D%22rotate%2822%2021.3%2019%29%22%2F%3E%3Crect%20x%3D%228.25%22%20y%3D%2213%22%20width%3D%223.5%22%20height%3D%2210%22%20rx%3D%221.75%22%20transform%3D%22rotate%28-62%2010%2023%29%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%229.100000000000001%22%20y%3D%226%22%20width%3D%223.4%22%20height%3D%2213%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-22%2010.8%2019%29%22%2F%3E%3Crect%20x%3D%2212.600000000000001%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%28-7%2014.3%2018%29%22%2F%3E%3Crect%20x%3D%2216.3%22%20y%3D%223%22%20width%3D%223.4%22%20height%3D%2215%22%20rx%3D%221.7%22%20transform%3D%22rotate%287%2018%2018%29%22%2F%3E%3Crect%20x%3D%2219.650000000000002%22%20y%3D%227%22%20width%3D%223.3%22%20height%3D%2212%22%20rx%3D%221.65%22%20transform%3D%22rotate%2822%2021.3%2019%29%22%2F%3E%3Crect%20x%3D%228.25%22%20y%3D%2213%22%20width%3D%223.5%22%20height%3D%2210%22%20rx%3D%221.75%22%20transform%3D%22rotate%28-62%2010%2023%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) 16 16, grab';
+  }
   pecat(g, m, d) {
     const danas = new Date();
     const dan = new Date(danas.getFullYear(), danas.getMonth(), danas.getDate());
@@ -358,7 +364,7 @@ class Component extends DCLogic {
       clanci: clanci, nwVis: nwVis, nwGap: (nwVis - 1) * 24, nwPomak: nwPos,
       nwDrag: Math.round(nwDrag),
       nwTrans: st.nwVucem ? 'none' : 'transform 650ms cubic-bezier(0.22, 0.8, 0.2, 1)',
-      nwKursor: st.nwVucem ? 'grabbing' : 'grab',
+      nwKursor: this.ruka(!!st.nwVucem),
       nwBroj: (nwPos + 1) + (nwVis > 1 ? '–' + (nwPos + nwVis) : '') + ' / ' + cn,
       nwNemaNovijih: nwPos <= 0, nwNemaStarijih: nwPos >= nwMax,
       nwOpNovije: nwPos <= 0 ? 0.35 : 1, nwOpStarije: nwPos >= nwMax ? 0.35 : 1,
@@ -368,6 +374,7 @@ class Component extends DCLogic {
         if (e.button !== undefined && e.button !== 0) return;
         this._nw = { x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), vel: 0, w: e.currentTarget.clientWidth || 900, el: e.currentTarget, id: e.pointerId, cap: false };
         this._nwMoved = false;
+        this.setState({ nwVucem: true, nwDrag: 0 });
       },
       nwMove: (e) => {
         const d = this._nw;
@@ -375,7 +382,7 @@ class Component extends DCLogic {
         let dx = e.clientX - d.x;
         if (!d.cap) {
           if (Math.abs(dx) < 6) return;
-          if (Math.abs(e.clientY - d.y) > Math.abs(dx)) { this._nw = null; return; }
+          if (Math.abs(e.clientY - d.y) > Math.abs(dx)) { this._nw = null; this.setState({ nwVucem: false, nwDrag: 0 }); return; }
           d.cap = true; this._nwMoved = true;
           try { d.el.setPointerCapture(d.id); } catch (err) {}
         }
@@ -388,7 +395,7 @@ class Component extends DCLogic {
       nwEnd: (e) => {
         const d = this._nw;
         this._nw = null;
-        if (!d || !d.cap) return;
+        if (!d || !d.cap) { this.setState({ nwVucem: false, nwDrag: 0 }); return; }
         const dx = e.clientX - d.x;
         const korak = (d.w + 24) / nwVis;
         const brzo = performance.now() - d.lt < 90 ? d.vel : 0;
@@ -401,6 +408,41 @@ class Component extends DCLogic {
       voznje: voznje, pomak: start, vidljivo: vis,
       nemaStarijih: nazad >= maxNazad, nemaNovijih: nazad <= 0,
       opStarije: nazad >= maxNazad ? 0.35 : 1, opNovije: nazad <= 0 ? 0.35 : 1,
+      vzDrag: Math.round((this.state && this.state.vzDrag) || 0),
+      vzTrans: this.state && this.state.vzVucem ? 'none' : 'transform 650ms cubic-bezier(0.22, 0.8, 0.2, 1)',
+      vzKursor: this.ruka(!!(this.state && this.state.vzVucem)),
+      vzStart: (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        this._vz = { x: e.clientX, y: e.clientY, lt: performance.now(), lx: e.clientX, vel: 0, w: e.currentTarget.clientWidth || 900, el: e.currentTarget, id: e.pointerId, cap: false };
+        this.setState({ vzVucem: true, vzDrag: 0 });
+      },
+      vzMove: (e) => {
+        const d = this._vz;
+        if (!d) return;
+        let dx = e.clientX - d.x;
+        if (!d.cap) {
+          if (Math.abs(dx) < 6) return;
+          if (Math.abs(e.clientY - d.y) > Math.abs(dx)) { this._vz = null; this.setState({ vzVucem: false, vzDrag: 0 }); return; }
+          d.cap = true;
+          try { d.el.setPointerCapture(d.id); } catch (err) {}
+        }
+        const now = performance.now();
+        d.vel = 0.7 * ((e.clientX - d.lx) / Math.max(1, now - d.lt)) + 0.3 * d.vel;
+        d.lx = e.clientX; d.lt = now;
+        if ((nazad >= maxNazad && dx > 0) || (nazad <= 0 && dx < 0)) dx = dx * 0.3;
+        this.setState({ vzDrag: dx });
+      },
+      vzEnd: (e) => {
+        const d = this._vz;
+        this._vz = null;
+        if (!d || !d.cap) { this.setState({ vzVucem: false, vzDrag: 0 }); return; }
+        const dx = e.clientX - d.x;
+        const korak = (d.w + 16) / vis;
+        const brzo = performance.now() - d.lt < 90 ? d.vel : 0;
+        let k = Math.round(dx / korak);
+        if (k === 0 && (Math.abs(dx) > 50 || Math.abs(brzo) > 0.5)) k = dx > 0 || brzo > 0.5 ? 1 : -1;
+        this.setState({ nazad: Math.min(maxNazad, Math.max(0, nazad + k)), vzDrag: 0, vzVucem: false });
+      },
       starije: () => { if (nazad < maxNazad) this.setState({ nazad: nazad + 1 }); },
       novije: () => { if (nazad > 0) this.setState({ nazad: nazad - 1 }); }
     , ...nwOut };
