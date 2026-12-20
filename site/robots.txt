@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# nedovršene poveznice iz predloška stranice ({{...}})
+Disallow: /*%7B%7B
+Disallow: /*{{
 
 Sitemap: https://kub.hr/sitemap.xml
