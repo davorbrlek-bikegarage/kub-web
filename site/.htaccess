@@ -30,6 +30,9 @@ AddDefaultCharset utf-8
   RewriteRule ^(wp-login\.php|wp-admin|xmlrpc\.php|wp-json|feed|comments) - [G,NC]
   RewriteRule ^(clanstvo|clanarina|uclani-se|uclanjenje|pristupnica|postani-clan)/?$ https://%{HTTP_HOST}/clanstvo.html [L,R=301,NC]
   RewriteRule ^(gran-?fondo|granfondo-krizevci|gran-fondo-krizevci)(/.*)?$ https://%{HTTP_HOST}/gran-fondo.html [L,R=301,NC]
+  # stare WordPress adrese
+  RewriteRule ^(biciklisticke-staze|staze)(/.*)?$ https://%{HTTP_HOST}/staze.html [L,R=301,NC]
+  RewriteRule ^projektne-aktivnosti(/.*)?$ https://%{HTTP_HOST}/novosti.html [L,R=301,NC]
   RewriteRule ^(uspon|uspon-na-kalnik)(/.*)?$ https://%{HTTP_HOST}/uspon-kalnik.html [L,R=301,NC]
   RewriteRule ^(xc|xc-mtb|mtb)(/.*)?$ https://%{HTTP_HOST}/xc-mtb.html [L,R=301,NC]
   RewriteRule ^(novosti|vijesti|blog|category|tag|20[0-9][0-9])(/.*)?$ https://%{HTTP_HOST}/novosti.html [L,R=301,NC]
