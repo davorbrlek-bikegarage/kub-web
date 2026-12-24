@@ -28,6 +28,15 @@ AddDefaultCharset utf-8
   RewriteRule ^wp-content/kub-pristupnica\.pdf$ https://%{HTTP_HOST}/clanstvo.html [L,R=301,NC]
   RewriteRule ^wp-content/uploads/ - [G,NC]
   RewriteRule ^(wp-login\.php|wp-admin|xmlrpc\.php|wp-json|feed|comments) - [G,NC]
+  # stari WordPress: RSS feedovi bilo gdje i spam pretrage (?s=...) -> 410 (trajno uklonjeno)
+  RewriteRule (^|/)(comments/)?feed/?$ - [G,NC]
+  RewriteCond %{QUERY_STRING} (^|&)s= [NC]
+  RewriteRule ^$ - [G]
+  # stari WordPress: engleska/mađarska verzija, CYCLO-NET projekt, fotogalerija
+  RewriteRule ^en/bicycle-routes(/.*)?$ https://%{HTTP_HOST}/staze.html [L,R=301,NC]
+  RewriteRule ^(en|hu)(/.*)?$ https://%{HTTP_HOST}/ [L,R=301,NC]
+  RewriteRule ^cyclo-net(/.*)?$ https://%{HTTP_HOST}/novosti.html [L,R=301,NC]
+  RewriteRule ^(fotogalerija|galerija)(/.*)?$ https://%{HTTP_HOST}/novosti.html [L,R=301,NC]
   RewriteRule ^(clanstvo|clanarina|uclani-se|uclanjenje|pristupnica|postani-clan)/?$ https://%{HTTP_HOST}/clanstvo.html [L,R=301,NC]
   RewriteRule ^(gran-?fondo(\.html)?|granfondo-?krizevci(\.html)?|gran-fondo-krizevci)(/.*)?$ https://%{HTTP_HOST}/gran-fondo-krizevci.html [L,R=301,NC]
   # kratko objavljena kriva poveznica na članak
